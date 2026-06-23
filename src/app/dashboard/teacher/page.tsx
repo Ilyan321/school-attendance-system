@@ -2,6 +2,24 @@
 
 import { useState, useCallback, useMemo, memo } from "react";
 import Link from "next/link";
+import {
+  Search,
+  Bell,
+  UserCircle,
+  School,
+  QrCode,
+  LayoutDashboard,
+  ClipboardCheck,
+  Users,
+  IdCard,
+  CalendarDays,
+  CircleHelp,
+  LogOut,
+  Calendar,
+  RefreshCw,
+  CheckCircle,
+  CloudUpload
+} from "lucide-react";
 
 interface Student {
   id: string;
@@ -19,26 +37,26 @@ interface StudentRowProps {
 const StudentRow = memo(function StudentRow({ student, onStatusChange }: StudentRowProps) {
   return (
     <tr className="hover:bg-surface-container-low transition-colors group">
-      <td className="p-3 border-r border-outline-variant text-center">
-        <div className="w-8 h-8 mx-auto bg-surface-variant flex items-center justify-center text-xs font-mono font-bold text-on-surface-variant select-none">
+      <td className="p-3 border-r border-[#E5E7EB] text-center w-16">
+        <div className="w-8 h-8 mx-auto bg-surface-variant flex items-center justify-center text-xs font-mono font-bold text-on-surface-variant select-none rounded-none">
           {student.initials}
         </div>
       </td>
-      <td className="p-3 border-r border-outline-variant">
+      <td className="p-3 border-r border-[#E5E7EB] w-32">
         <span className="font-mono text-xs font-medium text-secondary">{student.id}</span>
       </td>
-      <td className="p-3 border-r border-outline-variant">
+      <td className="p-3 border-r border-[#E5E7EB]">
         <span className="text-xs font-semibold tracking-tight text-primary">{student.name}</span>
       </td>
-      <td className="p-3">
-        <div className="flex justify-center items-center gap-0">
+      <td className="p-0 border-[#E5E7EB]">
+        <div className="grid grid-cols-3 h-full min-h-[48px]">
           <button
             type="button"
             onClick={() => onStatusChange(student.id, "present")}
-            className={`px-4 py-1.5 border font-mono text-[10px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center border-r border-[#E5E7EB] font-mono text-[10px] font-bold transition-all cursor-pointer rounded-none ${
               student.status === "present"
-                ? "bg-secondary text-white border-secondary"
-                : "bg-white text-primary border-primary hover:bg-surface-container"
+                ? "bg-secondary text-white"
+                : "bg-white text-primary hover:bg-surface-container"
             }`}
           >
             PRESENT
@@ -46,10 +64,10 @@ const StudentRow = memo(function StudentRow({ student, onStatusChange }: Student
           <button
             type="button"
             onClick={() => onStatusChange(student.id, "absent")}
-            className={`px-4 py-1.5 border-y border-r font-mono text-[10px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center border-r border-[#E5E7EB] font-mono text-[10px] font-bold transition-all cursor-pointer rounded-none ${
               student.status === "absent"
-                ? "bg-primary text-white border-primary"
-                : "bg-white text-primary border-primary hover:bg-surface-container"
+                ? "bg-primary text-white"
+                : "bg-white text-primary hover:bg-surface-container"
             }`}
           >
             ABSENT
@@ -57,10 +75,10 @@ const StudentRow = memo(function StudentRow({ student, onStatusChange }: Student
           <button
             type="button"
             onClick={() => onStatusChange(student.id, "late")}
-            className={`px-4 py-1.5 border-y border-r font-mono text-[10px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center font-mono text-[10px] font-bold transition-all cursor-pointer rounded-none ${
               student.status === "late"
-                ? "bg-secondary text-white border-secondary"
-                : "bg-white text-primary border-primary hover:bg-surface-container"
+                ? "bg-secondary text-white"
+                : "bg-white text-primary hover:bg-surface-container"
             }`}
           >
             LATE
@@ -156,11 +174,9 @@ export default function TeacherDashboard() {
             </span>
           </nav>
         </div>
-        <div className="flex items-center gap-4">
-          <div className="relative">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">
-              search
-            </span>
+        <div className="flex items-center gap-6">
+          <div className="relative flex items-center">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant w-4 h-4" />
             <input 
               type="text"
               value={searchQuery}
@@ -169,66 +185,64 @@ export default function TeacherDashboard() {
               className="bg-surface-variant/30 border border-outline-variant py-1.5 pl-10 pr-4 text-xs focus:outline-none focus:border-primary w-64 transition-all"
             />
           </div>
-          <button className="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 transition-colors cursor-pointer">
-            notifications
-          </button>
-          <button className="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 transition-colors cursor-pointer">
-            account_circle
-          </button>
+          <div className="flex items-center gap-2">
+            <button className="text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors cursor-pointer flex items-center justify-center">
+              <Bell className="w-5 h-5" />
+            </button>
+            <button className="text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors cursor-pointer flex items-center justify-center">
+              <UserCircle className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Side Navigation Bar */}
-      <aside className="fixed h-full left-0 w-64 bg-tertiary-container border-r border-outline-variant flex flex-col py-6 z-40 mt-16 text-white">
+      <aside className="fixed h-full left-0 w-64 bg-[#1A1A1A] border-r border-[#1A1A1A] flex flex-col py-6 z-40 mt-16 text-[#F8F9FA]">
         <div className="px-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-8 bg-on-tertiary-fixed-variant flex items-center justify-center">
-              <span className="material-symbols-outlined text-on-tertiary text-sm">
-                school
-              </span>
+            <div className="w-8 h-8 bg-white/10 flex items-center justify-center rounded-none">
+              <School className="text-[#F8F9FA] w-4 h-4" />
             </div>
             <div>
-              <p className="font-mono text-xs font-bold leading-none">Main Campus</p>
-              <p className="text-[9px] text-on-tertiary-container opacity-70">Instructor Terminal</p>
+              <p className="font-mono text-xs font-bold leading-none text-[#F8F9FA]">Main Campus</p>
+              <p className="text-[9px] text-[#F8F9FA] opacity-70">Instructor Terminal</p>
             </div>
           </div>
-          <button className="w-full bg-secondary text-white py-2 font-mono text-xs font-semibold tracking-wider flex items-center justify-center gap-2 hover:brightness-110 transition-all cursor-pointer">
-            <span className="material-symbols-outlined text-sm">
-              qr_code_scanner
-            </span>
+          <button className="w-full bg-[#F8F9FA] text-[#1A1A1A] py-2 font-mono text-xs font-bold tracking-wider flex items-center justify-center gap-2 hover:bg-[#E5E7EB] transition-all cursor-pointer rounded-none">
+            <QrCode className="w-4 h-4" />
             Quick Scan
           </button>
         </div>
-        <nav className="flex-1 space-y-1">
-          <Link href="/dashboard/admin" className="flex items-center gap-3 px-6 py-3 text-on-tertiary-container opacity-70 hover:bg-on-tertiary-fixed-variant transition-colors">
-            <span className="material-symbols-outlined">dashboard</span>
+        <nav className="flex-1 space-y-0">
+          <Link href="/dashboard/admin" className="flex items-center gap-3 px-6 py-3 text-[#F8F9FA] opacity-70 hover:bg-white/5 hover:opacity-100 transition-colors whitespace-nowrap rounded-none">
+            <LayoutDashboard className="w-5 h-5" />
             <span className="font-mono text-xs font-semibold uppercase tracking-wider">Overview</span>
           </Link>
-          <span className="flex items-center gap-3 px-6 py-3 border-l-4 border-secondary text-on-tertiary bg-transparent cursor-pointer">
-            <span className="material-symbols-outlined">checklist</span>
+          <span className="flex items-center gap-3 px-6 py-3 border-l-4 border-[#F8F9FA] text-[#F8F9FA] bg-white/10 cursor-pointer whitespace-nowrap rounded-none">
+            <ClipboardCheck className="w-5 h-5" />
             <span className="font-mono text-xs font-semibold uppercase tracking-wider">Attendance</span>
           </span>
-          <a className="flex items-center gap-3 px-6 py-3 text-on-tertiary-container opacity-70 hover:bg-on-tertiary-fixed-variant transition-colors" href="#">
-            <span className="material-symbols-outlined">group</span>
+          <a className="flex items-center gap-3 px-6 py-3 text-[#F8F9FA] opacity-70 hover:bg-white/5 hover:opacity-100 transition-colors whitespace-nowrap rounded-none" href="#">
+            <Users className="w-5 h-5" />
             <span className="font-mono text-xs font-semibold uppercase tracking-wider">Students</span>
           </a>
-          <a className="flex items-center gap-3 px-6 py-3 text-on-tertiary-container opacity-70 hover:bg-on-tertiary-fixed-variant transition-colors" href="#">
-            <span className="material-symbols-outlined">badge</span>
+          <a className="flex items-center gap-3 px-6 py-3 text-[#F8F9FA] opacity-70 hover:bg-white/5 hover:opacity-100 transition-colors whitespace-nowrap rounded-none" href="#">
+            <IdCard className="w-5 h-5" />
             <span className="font-mono text-xs font-semibold uppercase tracking-wider">Staff</span>
           </a>
-          <a className="flex items-center gap-3 px-6 py-3 text-on-tertiary-container opacity-70 hover:bg-on-tertiary-fixed-variant transition-colors" href="#">
-            <span className="material-symbols-outlined">calendar_month</span>
+          <a className="flex items-center gap-3 px-6 py-3 text-[#F8F9FA] opacity-70 hover:bg-white/5 hover:opacity-100 transition-colors whitespace-nowrap rounded-none" href="#">
+            <CalendarDays className="w-5 h-5" />
             <span className="font-mono text-xs font-semibold uppercase tracking-wider">Schedule</span>
           </a>
         </nav>
-        <div className="mt-auto px-6 space-y-1">
-          <a className="flex items-center gap-3 py-2 text-on-tertiary-container opacity-70 hover:text-on-tertiary transition-colors" href="#">
-            <span className="material-symbols-outlined text-sm">help</span>
-            <span className="font-mono text-xs uppercase">Support</span>
+        <div className="mt-auto px-6 space-y-0 pb-16">
+          <a className="flex items-center gap-3 px-6 py-3 text-[#F8F9FA] opacity-70 hover:bg-white/5 hover:opacity-100 transition-colors whitespace-nowrap rounded-none -mx-6" href="#">
+            <CircleHelp className="w-4 h-4" />
+            <span className="font-mono text-xs uppercase font-semibold tracking-wider">Support</span>
           </a>
-          <Link className="flex items-center gap-3 py-2 text-on-tertiary-container opacity-70 hover:text-error transition-colors" href="/auth?role=teacher">
-            <span className="material-symbols-outlined text-sm">logout</span>
-            <span className="font-mono text-xs uppercase">Logout</span>
+          <Link className="flex items-center gap-3 px-6 py-3 text-[#F8F9FA] opacity-70 hover:bg-[#ef4444]/20 hover:text-[#ef4444] hover:opacity-100 transition-colors whitespace-nowrap rounded-none -mx-6" href="/auth?role=teacher">
+            <LogOut className="w-4 h-4" />
+            <span className="font-mono text-xs uppercase font-semibold tracking-wider">Logout</span>
           </Link>
         </div>
       </aside>
@@ -251,7 +265,7 @@ export default function TeacherDashboard() {
                 Current Date
               </label>
               <div className="hairline-border bg-white px-3 py-1.5 flex items-center gap-2">
-                <span className="material-symbols-outlined text-xs">calendar_today</span>
+                <Calendar className="w-3 h-3" />
                 <span className="font-mono text-xs font-bold text-primary">OCT 24, 2026</span>
               </div>
             </div>
@@ -274,17 +288,17 @@ export default function TeacherDashboard() {
 
         {/* Attendance Table */}
         <div className="px-12 py-8">
-          <div className="bg-white border border-outline-variant">
-            <table className="w-full border-collapse">
+          <div className="bg-white border border-[#E5E7EB] rounded-none">
+            <table className="w-full border-collapse table-fixed">
               <thead>
-                <tr className="bg-surface border-b border-outline-variant">
-                  <th className="p-3 text-left font-mono text-xs font-bold text-on-surface-variant border-r border-outline-variant w-16">AVATAR</th>
-                  <th className="p-3 text-left font-mono text-xs font-bold text-on-surface-variant border-r border-outline-variant w-32">STUDENT ID</th>
-                  <th className="p-3 text-left font-mono text-xs font-bold text-on-surface-variant border-r border-outline-variant">FULL NAME</th>
-                  <th className="p-3 text-center font-mono text-xs font-bold text-on-surface-variant">ATTENDANCE STATUS</th>
+                <tr className="bg-surface border-b border-[#E5E7EB]">
+                  <th className="p-3 text-left font-mono text-xs font-bold text-on-surface-variant border-r border-[#E5E7EB] w-16">AVATAR</th>
+                  <th className="p-3 text-left font-mono text-xs font-bold text-on-surface-variant border-r border-[#E5E7EB] w-32">STUDENT ID</th>
+                  <th className="p-3 text-left font-mono text-xs font-bold text-on-surface-variant border-r border-[#E5E7EB]">FULL NAME</th>
+                  <th className="p-3 text-center font-mono text-xs font-bold text-on-surface-variant w-80">ATTENDANCE STATUS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-outline-variant">
+              <tbody className="divide-y divide-[#E5E7EB]">
                 {filteredStudents.length > 0 ? (
                   filteredStudents.map((student) => (
                     <StudentRow
@@ -348,17 +362,17 @@ export default function TeacherDashboard() {
           >
             {syncStatus === "syncing" ? (
               <>
-                <span className="material-symbols-outlined text-sm animate-spin">sync</span>
+                <RefreshCw className="w-4 h-4 animate-spin" />
                 SYNCING
               </>
             ) : syncStatus === "synced" ? (
               <>
-                <span className="material-symbols-outlined text-sm">check_circle</span>
+                <CheckCircle className="w-4 h-4" />
                 SYNCED TO DATABASE
               </>
             ) : (
               <>
-                <span className="material-symbols-outlined text-sm">cloud_upload</span>
+                <CloudUpload className="w-4 h-4" />
                 SYNC DATABASE
               </>
             )}
